@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:collab_task/core/config/constants/color_constant.dart';
+import 'package:collab_task/core/config/theme/app_colors_extension.dart';
+import 'package:collab_task/l10n/gen/app_localizations.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -73,33 +74,44 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final l = AppLocalizations.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: colors.scaffold,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.textDark,
+        foregroundColor: colors.textPrimary,
         title: Text(
-          'Notifications',
-          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20.sp),
+          l.notifications,
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 20.sp,
+            color: colors.textPrimary,
+          ),
         ),
         actions: [
           if (unreadCount > 0)
             TextButton(
               onPressed: _markAllAsRead,
               child: Text(
-                'Mark all as read',
-                style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+                l.markAllAsRead,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w700,
+                  color: colors.primary,
+                ),
               ),
             ),
           SizedBox(width: 8.w),
         ],
       ),
-      body: _buildContent(),
+      body: _buildContent(colors, l),
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(AppColorsExtension colors, AppLocalizations l) {
     if (_notifications.isEmpty) {
       return Center(
         child: Column(
@@ -107,29 +119,29 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           children: [
             Container(
               padding: EdgeInsets.all(32.r),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceSubtle,
+              decoration: BoxDecoration(
+                color: colors.surfaceAlt,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.notifications_none_rounded,
                 size: 64.sp,
-                color: AppColors.textTertiary,
+                color: colors.textTertiary,
               ),
             ),
             SizedBox(height: 24.h),
             Text(
-              'No notifications',
+              l.noNotifications,
               style: TextStyle(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textDark,
+                color: colors.textPrimary,
               ),
             ),
             SizedBox(height: 8.h),
             Text(
-              'You\'re all caught up for now!',
-              style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary),
+              l.allCaughtUp,
+              style: TextStyle(fontSize: 14.sp, color: colors.textSecondary),
             ),
           ],
         ),
@@ -141,17 +153,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       itemCount: _notifications.length,
       itemBuilder: (context, index) {
         final notification = _notifications[index];
-        return _buildNotificationTile(notification);
+        return _buildNotificationTile(notification, colors);
       },
     );
   }
 
-  Widget _buildNotificationTile(Map<String, dynamic> notification) {
+  Widget _buildNotificationTile(
+    Map<String, dynamic> notification,
+    AppColorsExtension colors,
+  ) {
     final isUnread = !(notification['read'] as bool);
     final type = notification['type'] as String;
 
     return Material(
-      color: isUnread ? AppColors.primaryBlue.withValues(alpha: 0.03) : Colors.transparent,
+      color: isUnread
+          ? colors.primary.withValues(alpha: 0.08)
+          : Colors.transparent,
       child: InkWell(
         onTap: () {
           setState(() {
@@ -160,8 +177,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         },
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: AppColors.borderSubtle, width: 0.5)),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: colors.border, width: 0.5),
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,11 +190,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 width: 48.w,
                 height: 48.h,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceSubtle,
+                  color: colors.surfaceAlt,
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Center(
-                  child: Icon(_getTypeIcon(type), size: 22.sp, color: AppColors.textSecondary),
+                  child: Icon(
+                    _getTypeIcon(type),
+                    size: 22.sp,
+                    color: colors.textSecondary,
+                  ),
                 ),
               ),
               SizedBox(width: 16.w),
@@ -193,7 +216,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             style: TextStyle(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.textDark,
+                              color: colors.textPrimary,
                             ),
                           ),
                           TextSpan(
@@ -201,7 +224,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             style: TextStyle(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.textSecondary,
+                              color: colors.textSecondary,
                             ),
                           ),
                           TextSpan(
@@ -209,7 +232,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             style: TextStyle(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textDark,
+                              color: colors.textPrimary,
                             ),
                           ),
                         ],
@@ -220,7 +243,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       notification['message'] as String,
                       style: TextStyle(
                         fontSize: 13.sp,
-                        color: AppColors.textSecondary,
+                        color: colors.textSecondary,
                         height: 1.4,
                       ),
                       maxLines: 2,
@@ -234,14 +257,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             width: 6.w,
                             height: 6.h,
                             margin: EdgeInsets.only(right: 8.w),
-                            decoration: const BoxDecoration(color: AppColors.primaryBlue, shape: BoxShape.circle),
+                            decoration: BoxDecoration(
+                              color: colors.primary,
+                              shape: BoxShape.circle,
+                            ),
                           ),
                         Text(
                           notification['timestamp'] as String,
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.textTertiary,
+                            color: colors.textTertiary,
                           ),
                         ),
                       ],
@@ -258,12 +284,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   IconData _getTypeIcon(String type) {
     switch (type) {
-      case 'mention': return Icons.alternate_email_rounded;
-      case 'assigned': return Icons.person_add_alt_1_rounded;
-      case 'status': return Icons.check_circle_outline_rounded;
-      case 'comment': return Icons.chat_bubble_outline_rounded;
-      case 'deadline': return Icons.access_time_rounded;
-      default: return Icons.notifications_none_rounded;
+      case 'mention':
+        return Icons.alternate_email_rounded;
+      case 'assigned':
+        return Icons.person_add_alt_1_rounded;
+      case 'status':
+        return Icons.check_circle_outline_rounded;
+      case 'comment':
+        return Icons.chat_bubble_outline_rounded;
+      case 'deadline':
+        return Icons.access_time_rounded;
+      default:
+        return Icons.notifications_none_rounded;
     }
   }
 

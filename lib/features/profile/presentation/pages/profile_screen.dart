@@ -145,9 +145,10 @@ class _ProfileView extends StatelessWidget {
     AppColorsExtension colors, {
     required bool isUpdating,
   }) {
+    final l = AppLocalizations.of(context);
     final displayName = profile.displayName?.trim().isNotEmpty == true
         ? profile.displayName!
-        : (profile.email.isNotEmpty ? profile.email.split('@').first : 'User');
+        : (profile.email.isNotEmpty ? profile.email.split('@').first : l.user);
 
     final initials = displayName.isNotEmpty
         ? displayName
@@ -280,7 +281,7 @@ class _ProfileView extends StatelessWidget {
                       ),
                       SizedBox(width: 6.w),
                       Text(
-                        'Active Account',
+                        l.activeAccount,
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
@@ -297,19 +298,19 @@ class _ProfileView extends StatelessWidget {
           SizedBox(height: 24.h),
 
           // --- Section 1: Personal Details ---
-          _buildSectionHeader('PERSONAL INFORMATION', colors),
+          _buildSectionHeader(l.personalInformation.toUpperCase(), colors),
           _buildGroupedContainer(
             [
               _buildInfoTile(
                 icon: Icons.person_outline_rounded,
-                title: 'Display Name',
-                value: profile.displayName ?? 'Not set',
+                title: l.displayName,
+                value: profile.displayName ?? l.notSet,
                 colors: colors,
                 onTap: () => _showEditProfileDialog(context, profile, colors),
               ),
               _buildInfoTile(
                 icon: Icons.email_outlined,
-                title: 'Email Address',
+                title: l.emailAddress,
                 value: profile.email,
                 colors: colors,
                 trailing: Icon(
@@ -320,10 +321,10 @@ class _ProfileView extends StatelessWidget {
               ),
               _buildInfoTile(
                 icon: Icons.phone_outlined,
-                title: 'Phone Number',
+                title: l.phoneNumber,
                 value: profile.phoneNumber?.isNotEmpty == true
                     ? profile.phoneNumber!
-                    : 'Not set',
+                    : l.notSet,
                 colors: colors,
                 onTap: () => _showEditProfileDialog(context, profile, colors),
               ),
@@ -334,12 +335,12 @@ class _ProfileView extends StatelessWidget {
           SizedBox(height: 24.h),
 
           // --- Section 2: Account Metadata ---
-          _buildSectionHeader('ACCOUNT DETAILS', colors),
+          _buildSectionHeader(l.accountDetails.toUpperCase(), colors),
           _buildGroupedContainer(
             [
               _buildInfoTile(
                 icon: Icons.fingerprint_rounded,
-                title: 'User ID',
+                title: l.userId,
                 value: profile.id,
                 colors: colors,
                 subtitleMaxLines: 1,
@@ -352,9 +353,9 @@ class _ProfileView extends StatelessWidget {
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: profile.id));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('User ID copied to clipboard'),
-                        duration: Duration(seconds: 2),
+                      SnackBar(
+                        content: Text(l.userIdCopied),
+                        duration: const Duration(seconds: 2),
                       ),
                     );
                   },
@@ -363,14 +364,14 @@ class _ProfileView extends StatelessWidget {
               if (profile.createdAt != null)
                 _buildInfoTile(
                   icon: Icons.calendar_today_outlined,
-                  title: 'Member Since',
+                  title: l.memberSince,
                   value: formatToFullDate(profile.createdAt!.toIso8601String()),
                   colors: colors,
                 ),
               if (profile.updatedAt != null)
                 _buildInfoTile(
                   icon: Icons.access_time_rounded,
-                  title: 'Last Updated',
+                  title: l.lastUpdated,
                   value: formatToFullDate(profile.updatedAt!.toIso8601String()),
                   colors: colors,
                 ),
@@ -385,7 +386,7 @@ class _ProfileView extends StatelessWidget {
             onPressed: () => _showEditProfileDialog(context, profile, colors),
             icon: const Icon(Icons.edit_rounded, color: Colors.white),
             label: Text(
-              'Edit Profile',
+              l.editProfile,
               style: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w700,
@@ -535,6 +536,7 @@ class _ProfileView extends StatelessWidget {
     ProfileEntity profile,
     AppColorsExtension colors,
   ) {
+    final l = AppLocalizations.of(context);
     final nameController = TextEditingController(text: profile.displayName);
     final phoneController = TextEditingController(text: profile.phoneNumber);
     final formKey = GlobalKey<FormState>();
@@ -565,7 +567,7 @@ class _ProfileView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Edit Profile',
+                      l.editProfile,
                       style: TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w800,
@@ -580,7 +582,7 @@ class _ProfileView extends StatelessWidget {
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'Display Name',
+                  l.displayName,
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
@@ -592,7 +594,7 @@ class _ProfileView extends StatelessWidget {
                   controller: nameController,
                   style: TextStyle(color: colors.textPrimary, fontSize: 14.sp),
                   decoration: InputDecoration(
-                    hintText: 'Enter your name',
+                    hintText: l.enterYourName,
                     prefixIcon: const Icon(Icons.person_outline_rounded),
                     filled: true,
                     fillColor: colors.surfaceAlt,
@@ -603,14 +605,14 @@ class _ProfileView extends StatelessWidget {
                   ),
                   validator: (val) {
                     if (val == null || val.trim().isEmpty) {
-                      return 'Display name cannot be empty';
+                      return l.displayNameCannotBeEmpty;
                     }
                     return null;
                   },
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'Phone Number',
+                  l.phoneNumber,
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
@@ -648,8 +650,8 @@ class _ProfileView extends StatelessWidget {
                         nav.pop();
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Profile updated successfully'),
+                            SnackBar(
+                              content: Text(l.profileUpdatedSuccessfully),
                               backgroundColor: AppColors.successGreen,
                             ),
                           );
@@ -665,7 +667,7 @@ class _ProfileView extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'Save Changes',
+                      l.saveChanges,
                       style: TextStyle(
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w700,

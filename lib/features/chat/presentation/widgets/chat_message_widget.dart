@@ -108,18 +108,18 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
   Widget _buildInput({required bool isSubmitting}) {
     return Container(
       padding: EdgeInsets.fromLTRB(12.w, 8.h, 8.w, 12.h),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Colors.grey.shade200)),
-      ),
+      // decoration: BoxDecoration(
+      //   // color: Colors.white,
+      //   // border: Border(top: BorderSide(color: Colors.grey.shade200)),
+      // ),
       child: Row(
         children: [
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                // color: Colors.grey.shade100,
                 borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: Colors.grey.shade300),
+                // border: Border.all(color: Colors.grey.shade300),
               ),
               child: TextField(
                 controller: _messageController,

@@ -230,76 +230,79 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memberAdded => 'Miembro agregado';
 
   @override
-  String get account => 'Account';
+  String get account => 'Cuenta';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'Perfil';
 
   @override
-  String get updatePersonalInfo => 'Update your personal info';
+  String get updatePersonalInfo => 'Actualiza tu información personal';
 
   @override
-  String get security => 'Security';
+  String get security => 'Seguridad';
 
   @override
-  String get passwordAndBiometric => 'Password and biometric';
+  String get passwordAndBiometric => 'Contraseña y biometría';
 
   @override
   String get notificationsPreferencesAndAlerts => 'Preferencias y alertas';
 
   @override
-  String get preferences => 'Preferences';
+  String get preferences => 'Preferencias';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Tema';
 
   @override
-  String get lightMode => 'Light Mode';
+  String get lightMode => 'Modo claro';
 
   @override
-  String get darkMode => 'Dark Mode';
+  String get darkMode => 'Modo oscuro';
 
   @override
-  String get systemDefault => 'System Default';
+  String get systemDefault => 'Predeterminado del sistema';
 
   @override
-  String get language => 'Language';
+  String get language => 'Idioma';
 
   @override
-  String get english => 'English';
+  String get english => 'Inglés (English)';
 
   @override
-  String get nepali => 'Nepali (नेपाली)';
+  String get nepali => 'Nepalí (नेपाली)';
 
   @override
-  String get german => 'German (Deutsch)';
+  String get german => 'Alemán (Deutsch)';
 
   @override
-  String get french => 'French (Français)';
+  String get french => 'Francés (Français)';
 
   @override
-  String get spanish => 'Spanish (Español)';
+  String get spanish => 'Español';
 
   @override
-  String get appSettings => 'App Settings';
+  String get appSettings => 'Ajustes de la aplicación';
 
   @override
-  String get autoSync => 'Auto-sync';
+  String get autoSync => 'Sincronización automática';
 
   @override
-  String get keepDataUpdated => 'Keep data updated in real-time';
+  String get keepDataUpdated => 'Mantener datos actualizados en tiempo real';
 
   @override
-  String get hapticFeedback => 'Haptic Feedback';
+  String get hapticFeedback => 'Respuesta háptica';
 
   @override
-  String get softVibrations => 'Soft vibrations on interactions';
+  String get softVibrations => 'Vibraciones suaves en interacciones';
 
   @override
-  String get logoutAccount => 'Logout Account';
+  String get logoutAccount => 'Cerrar sesión';
 
   @override
-  String get appearance => 'Appearance';
+  String get areYouSureLogout => '¿Estás seguro de que deseas cerrar sesión?';
+
+  @override
+  String get appearance => 'Apariencia';
 
   @override
   String get todo => 'Por hacer';
@@ -309,4 +312,58 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get done => 'Terminado';
+
+  @override
+  String get markAllAsRead => 'Marcar todo como leído';
+
+  @override
+  String get noNotifications => 'No hay notificaciones';
+
+  @override
+  String get allCaughtUp => '¡Estás al día por ahora!';
+
+  @override
+  String get activeAccount => 'Cuenta activa';
+
+  @override
+  String get personalInformation => 'Información personal';
+
+  @override
+  String get displayName => 'Nombre para mostrar';
+
+  @override
+  String get emailAddress => 'Correo electrónico';
+
+  @override
+  String get notSet => 'No configurado';
+
+  @override
+  String get accountDetails => 'Detalles de la cuenta';
+
+  @override
+  String get userId => 'ID de usuario';
+
+  @override
+  String get userIdCopied => 'ID de usuario copiado al portapapeles';
+
+  @override
+  String get memberSince => 'Miembro desde';
+
+  @override
+  String get lastUpdated => 'Última actualización';
+
+  @override
+  String get editProfile => 'Editar perfil';
+
+  @override
+  String get enterYourName => 'Introduce tu nombre';
+
+  @override
+  String get displayNameCannotBeEmpty => 'El nombre no puede estar vacío';
+
+  @override
+  String get saveChanges => 'Guardar cambios';
+
+  @override
+  String get profileUpdatedSuccessfully => 'Perfil actualizado con éxito';
 }

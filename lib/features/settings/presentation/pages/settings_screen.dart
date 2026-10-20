@@ -209,123 +209,130 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _showThemeBottomSheet(AppColorsExtension colors) {
-    final l = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       backgroundColor: colors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
       ),
-      builder: (context) => Padding(
-        padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 20.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l.appearance,
-              style: TextStyle(
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w800,
-                color: colors.textPrimary,
-              ),
-            ),
-            SizedBox(height: 16.h),
-            ...[
-              (ThemeMode.light, l.lightMode),
-              (ThemeMode.dark, l.darkMode),
-              (ThemeMode.system, l.systemDefault),
-            ].map((t) {
-              final selected = context.watch<ThemeCubit>().state == t.$1;
-              return ListTile(
-                selected: selected,
-                selectedColor: colors.primary,
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  t.$2,
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
-                    color: selected ? colors.primary : colors.textPrimary,
-                  ),
+      builder: (sheetContext) {
+        final sheetColors = sheetContext.appColors;
+        final l = AppLocalizations.of(sheetContext);
+        final currentTheme = sheetContext.watch<ThemeCubit>().state;
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 20.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.appearance,
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w800,
+                  color: sheetColors.textPrimary,
                 ),
-                trailing: selected
-                    ? Icon(
-                        Icons.check_circle_rounded,
-                        color: colors.primary,
-                      )
-                    : Icon(Icons.circle_outlined, color: colors.textTertiary),
-                onTap: () {
-                  context.read<ThemeCubit>().updateTheme(t.$1);
-                  Navigator.pop(context);
-                },
-              );
-            }),
-          ],
-        ),
-      ),
+              ),
+              SizedBox(height: 16.h),
+              ...[
+                (ThemeMode.light, l.lightMode),
+                (ThemeMode.dark, l.darkMode),
+                (ThemeMode.system, l.systemDefault),
+              ].map((t) {
+                final selected = currentTheme == t.$1;
+                return ListTile(
+                  selected: selected,
+                  selectedColor: sheetColors.primary,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    t.$2,
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      color: selected ? sheetColors.primary : sheetColors.textPrimary,
+                    ),
+                  ),
+                  trailing: selected
+                      ? Icon(
+                          Icons.check_circle_rounded,
+                          color: sheetColors.primary,
+                        )
+                      : Icon(Icons.circle_outlined, color: sheetColors.textTertiary),
+                  onTap: () {
+                    sheetContext.read<ThemeCubit>().updateTheme(t.$1);
+                    Navigator.pop(sheetContext);
+                  },
+                );
+              }),
+            ],
+          ),
+        );
+      },
     );
   }
 
   void _showLanguageBottomSheet(AppColorsExtension colors) {
-    final l = AppLocalizations.of(context);
-    final currentLocale = context.read<LocaleCubit>().state.languageCode;
     showModalBottomSheet(
       context: context,
       backgroundColor: colors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
       ),
-      builder: (context) => Padding(
-        padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 20.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l.language,
-              style: TextStyle(
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w800,
-                color: colors.textPrimary,
-              ),
-            ),
-            SizedBox(height: 16.h),
-            ...[
-              ('en', l.english),
-              ('ne', l.nepali),
-              ('de', l.german),
-              ('fr', l.french),
-              ('es', l.spanish),
-            ].map((option) {
-              final selected = currentLocale == option.$1;
-              return ListTile(
-                selected: selected,
-                selectedColor: colors.primary,
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  option.$2,
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
-                    color: selected ? colors.primary : colors.textPrimary,
-                  ),
+      builder: (sheetContext) {
+        final sheetColors = sheetContext.appColors;
+        final l = AppLocalizations.of(sheetContext);
+        final currentLocale = sheetContext.watch<LocaleCubit>().state.languageCode;
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 20.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.language,
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w800,
+                  color: sheetColors.textPrimary,
                 ),
-                trailing: selected
-                    ? Icon(
-                        Icons.check_circle_rounded,
-                        color: colors.primary,
-                      )
-                    : Icon(Icons.circle_outlined, color: colors.textTertiary),
-                onTap: () {
-                  context.read<LocaleCubit>().setLocale(Locale(option.$1));
-                  Navigator.pop(context);
-                },
-              );
-            }),
-          ],
-        ),
-      ),
+              ),
+              SizedBox(height: 16.h),
+              ...[
+                ('en', l.english),
+                ('ne', l.nepali),
+                ('de', l.german),
+                ('fr', l.french),
+                ('es', l.spanish),
+              ].map((option) {
+                final selected = currentLocale == option.$1;
+                return ListTile(
+                  selected: selected,
+                  selectedColor: sheetColors.primary,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    option.$2,
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                      color: selected ? sheetColors.primary : sheetColors.textPrimary,
+                    ),
+                  ),
+                  trailing: selected
+                      ? Icon(
+                          Icons.check_circle_rounded,
+                          color: sheetColors.primary,
+                        )
+                      : Icon(Icons.circle_outlined, color: sheetColors.textTertiary),
+                  onTap: () {
+                    sheetContext.read<LocaleCubit>().setLocale(Locale(option.$1));
+                    Navigator.pop(sheetContext);
+                  },
+                );
+              }),
+            ],
+          ),
+        );
+      },
     );
   }
 

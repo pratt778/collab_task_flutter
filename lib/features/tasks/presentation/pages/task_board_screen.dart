@@ -51,7 +51,6 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
     _loadedWorkspaceId = workspace.id;
     context.read<TaskListCubit>().getTasks(workspace.id);
   }
-  final bool _loading =false;
 
   @override
   Widget build(BuildContext context) {
@@ -92,10 +91,8 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                               padding: EdgeInsets.only(top: 4.h),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(20.r),
-                                onTap: () => _showMembersSheet(
-                                  context,
-                                  currentMembers,
-                                ),
+                                onTap: () =>
+                                    _showMembersSheet(context, currentMembers),
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(
                                     vertical: 4.h,
@@ -109,7 +106,8 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                                             member['profiles']
                                                 as Map<String, dynamic>;
                                         final name =
-                                            profile['display_name'] as String? ??
+                                            profile['display_name']
+                                                as String? ??
                                             profile['email'] as String? ??
                                             'U';
                                         return Padding(
@@ -230,8 +228,9 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
         return state.when(
           initial: () =>
               Center(child: CircularProgressIndicator(color: colors.primary)),
-          loading: () =>
-              Center(child: CircularProgressIndicator(color: colors.primary)),
+          loading: () => Center(
+            child: CircularProgressIndicator(color: colors.textPrimary),
+          ),
           error: (failure) => _buildErrorState(
             context,
             colors: colors,
@@ -290,10 +289,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
               onPressed: onRetry,
               style: FilledButton.styleFrom(backgroundColor: colors.primary),
               icon: const Icon(Icons.refresh_rounded, color: Colors.white),
-              label: Text(
-                l.retry,
-                style: const TextStyle(color: Colors.white),
-              ),
+              label: Text(l.retry, style: const TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -638,16 +634,16 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
     );
 
     if (user == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l.pleaseWaitForLoginToComplete)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.pleaseWaitForLoginToComplete)));
       return;
     }
 
     if (workspace == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l.stillSettingUpWorkspace)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.stillSettingUpWorkspace)));
       return;
     }
 
@@ -686,10 +682,17 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
             (status) => ListTile(
               leading: Icon(
                 _getStatusIcon(status),
-                color: _getStatusColor(status),
+                color:_getStatusColor(status) ,
               ),
-              title: Text(_getStatusName(status)),
+              title: Text(
+                _getStatusName(status),
+                style: TextStyle(
+                  color: task.status == status ? _getStatusColor(status) : null,
+                ),
+              ),
+
               enabled: task.status != status,
+
               onTap: () {
                 context.read<TaskListCubit>().updateTask(
                   task.copyWith(status: status, updatedAt: DateTime.now()),
@@ -772,9 +775,9 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
             onPressed: () {
               context.read<WorkspaceCubit>().deleteWorkspace(workspace.id);
               Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l.workspaceDeleted)),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l.workspaceDeleted)));
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.errorRed,
@@ -801,7 +804,8 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
       builder: (context) {
         final memberTiles = currentMembers.map((member) {
           final profile = member['profiles'] as Map<String, dynamic>? ?? {};
-          final name = profile['display_name'] as String? ??
+          final name =
+              profile['display_name'] as String? ??
               profile['email'] as String? ??
               l.user;
           final email = profile['email'] as String? ?? '';
@@ -853,10 +857,8 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: memberTiles.length,
-                      separatorBuilder: (_, _) => Divider(
-                        color: context.appColors.divider,
-                        height: 1,
-                      ),
+                      separatorBuilder: (_, _) =>
+                          Divider(color: context.appColors.divider, height: 1),
                       itemBuilder: (context, index) => memberTiles[index],
                     ),
                   ),
@@ -943,9 +945,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                             workspaceCubit.addMember(selectedEmail!);
                             Navigator.pop(dialogContext);
                             ScaffoldMessenger.of(pageContext).showSnackBar(
-                              SnackBar(
-                                content: Text(l.memberAdded),
-                              ),
+                              SnackBar(content: Text(l.memberAdded)),
                             );
                           },
                     style: ElevatedButton.styleFrom(
@@ -961,9 +961,9 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
         );
       },
       orElse: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l.waitForWorkspacesToLoad)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.waitForWorkspacesToLoad)));
       },
     );
   }
@@ -1006,10 +1006,15 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
   }
 
   Set<String> _currentMemberEmails(List<Map<String, dynamic>> members) {
-    return members.map((member) {
-      final profile = member['profiles'] as Map<String, dynamic>?;
-      return (profile?['email'] as String? ?? member['email'] as String? ?? '')
-          .toLowerCase();
-    }).where((email) => email.isNotEmpty).toSet();
+    return members
+        .map((member) {
+          final profile = member['profiles'] as Map<String, dynamic>?;
+          return (profile?['email'] as String? ??
+                  member['email'] as String? ??
+                  '')
+              .toLowerCase();
+        })
+        .where((email) => email.isNotEmpty)
+        .toSet();
   }
 }

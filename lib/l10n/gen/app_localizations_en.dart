@@ -295,6 +295,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutAccount => 'Logout Account';
 
   @override
+  String get areYouSureLogout => 'Are you sure you want to log out?';
+
+  @override
   String get appearance => 'Appearance';
 
   @override
@@ -305,4 +308,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'No notifications';
+
+  @override
+  String get allCaughtUp => 'You\'re all caught up for now!';
+
+  @override
+  String get activeAccount => 'Active Account';
+
+  @override
+  String get personalInformation => 'Personal Information';
+
+  @override
+  String get displayName => 'Display Name';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get accountDetails => 'Account Details';
+
+  @override
+  String get userId => 'User ID';
+
+  @override
+  String get userIdCopied => 'User ID copied to clipboard';
+
+  @override
+  String get memberSince => 'Member Since';
+
+  @override
+  String get lastUpdated => 'Last Updated';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get displayNameCannotBeEmpty => 'Display name cannot be empty';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get profileUpdatedSuccessfully => 'Profile updated successfully';
 }

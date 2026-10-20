@@ -50,7 +50,9 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
         return state.maybeWhen(
           loading: () => Scaffold(
             backgroundColor: colors.scaffold,
-            body: Center(child: CircularProgressIndicator(color: colors.primary)),
+            body: Center(
+              child: CircularProgressIndicator(color: colors.primary),
+            ),
           ),
           error: (failure) => _buildErrorScaffold(
             context,
@@ -64,7 +66,10 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
           orElse: () => Scaffold(
             backgroundColor: colors.scaffold,
             body: Center(
-              child: Text('Initializing...', style: TextStyle(color: colors.textPrimary)),
+              child: Text(
+                'Initializing...',
+                style: TextStyle(color: colors.textPrimary),
+              ),
             ),
           ),
         );
@@ -72,8 +77,11 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
     );
   }
 
-  Widget _buildErrorScaffold(BuildContext context,
-      {required AppColorsExtension colors, required String message}) {
+  Widget _buildErrorScaffold(
+    BuildContext context, {
+    required AppColorsExtension colors,
+    required String message,
+  }) {
     return Scaffold(
       backgroundColor: colors.scaffold,
       appBar: AppBar(
@@ -100,11 +108,15 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
               ),
               SizedBox(height: 16.h),
               FilledButton.icon(
-                onPressed: () =>
-                    context.read<TaskDetailCubit>().getTaskDetail(widget.taskId),
+                onPressed: () => context.read<TaskDetailCubit>().getTaskDetail(
+                  widget.taskId,
+                ),
                 style: FilledButton.styleFrom(backgroundColor: colors.primary),
                 icon: const Icon(Icons.refresh_rounded, color: Colors.white),
-                label: const Text('Retry', style: TextStyle(color: Colors.white)),
+                label: const Text(
+                  'Retry',
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ],
           ),
@@ -170,13 +182,21 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: colors.surface,
-        title: Text('Delete task?', style: TextStyle(color: colors.textPrimary)),
-        content: Text('This will permanently delete "${task.title}".',
-            style: TextStyle(color: colors.textSecondary)),
+        title: Text(
+          'Delete task?',
+          style: TextStyle(color: colors.textPrimary),
+        ),
+        content: Text(
+          'This will permanently delete "${task.title}".',
+          style: TextStyle(color: colors.textSecondary),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('Cancel', style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              'Cancel',
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -217,7 +237,9 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                   children: [
                     Container(
                       padding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 6.h),
+                        horizontal: 12.w,
+                        vertical: 6.h,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12.r),
@@ -225,52 +247,70 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                       child: Text(
                         task.status.name.toUpperCase(),
                         style: TextStyle(
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            letterSpacing: 1),
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                          letterSpacing: 1,
+                        ),
                       ),
                     ),
-                    Icon(Icons.edit_note_rounded,
-                        color: Colors.white70, size: 24.sp),
+                    Icon(
+                      Icons.edit_note_rounded,
+                      color: Colors.white70,
+                      size: 24.sp,
+                    ),
                   ],
                 ),
                 SizedBox(height: 20.h),
                 Text(
                   task.title,
                   style: TextStyle(
-                      fontSize: 26.sp,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      height: 1.2),
+                    fontSize: 26.sp,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                    height: 1.2,
+                  ),
                 ),
                 if (task.description.isNotEmpty) ...[
                   SizedBox(height: 12.h),
                   Text(
                     task.description,
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        color: Colors.white.withValues(alpha: 0.8),
-                        height: 1.5),
+                      fontSize: 14.sp,
+                      color: Colors.white.withValues(alpha: 0.8),
+                      height: 1.5,
+                    ),
                   ),
                 ],
               ],
             ),
           ),
-          SizedBox(height: 32.h),
+          SizedBox(height: 16.h),
+          Column(children: [
+            Text('Assign to:')
+            
+          ]),
+          SizedBox(height: 16.h),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Subtasks',
-                  style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w800,
-                      color: colors.textPrimary)),
-              Text('$completedCount/$totalCount',
-                  style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w700,
-                      color: colors.primary)),
+              Text(
+                'Subtasks',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w800,
+                  color: colors.textPrimary,
+                ),
+              ),
+              Text(
+                '$completedCount/$totalCount',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
+                  color: colors.primary,
+                ),
+              ),
             ],
           ),
           SizedBox(height: 12.h),
@@ -287,9 +327,10 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
           if (task.checklist.isNotEmpty)
             Container(
               decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(color: colors.border)),
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(24.r),
+                border: Border.all(color: colors.border),
+              ),
               child: Column(
                 children: [
                   ...task.checklist.asMap().entries.map<Widget>((entry) {
@@ -297,16 +338,17 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                     final item = entry.value;
                     final isLast = index == task.checklist.length - 1;
                     return _buildChecklistItem(
-                        title: item.title,
-                        completed: item.completed,
-                        onToggle: () => context
-                            .read<TaskDetailCubit>()
-                            .toggleChecklistItem(task.id, item.id),
-                        onDelete: () => context
-                            .read<TaskDetailCubit>()
-                            .deleteChecklistItem(item.id),
-                        isLast: isLast,
-                        colors: colors);
+                      title: item.title,
+                      completed: item.completed,
+                      onToggle: () => context
+                          .read<TaskDetailCubit>()
+                          .toggleChecklistItem(task.id, item.id),
+                      onDelete: () => context
+                          .read<TaskDetailCubit>()
+                          .deleteChecklistItem(item.id),
+                      isLast: isLast,
+                      colors: colors,
+                    );
                   }),
                 ],
               ),
@@ -315,44 +357,54 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: colors.border)),
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: colors.border),
+            ),
             child: Row(
               children: [
-                Icon(Icons.add_circle_outline_rounded,
-                    color: colors.primary, size: 24.sp),
-                SizedBox(width: 12.w),
+                // SizedBox(width: 12.w),
                 Expanded(
                   child: TextField(
                     controller: _checklistController,
                     style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: colors.textPrimary),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
+                      color: colors.textPrimary,
+                    ),
                     decoration: InputDecoration(
-                        hintText: 'Add a new subtask...',
-                        hintStyle: TextStyle(color: colors.textTertiary),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(vertical: 16.h)),
+                      hintText: 'Add a new subtask...',
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+
+                      contentPadding: EdgeInsets.symmetric(
+                        vertical: 16.h,
+                        horizontal: 5.w,
+                      ),
+                    ),
                     onSubmitted: (val) {
                       if (val.isNotEmpty) {
-                        context
-                            .read<TaskDetailCubit>()
-                            .addChecklistItem(val.trim());
+                        context.read<TaskDetailCubit>().addChecklistItem(
+                          val.trim(),
+                        );
                         _checklistController.clear();
                       }
                     },
                   ),
                 ),
                 IconButton(
-                  icon: Icon(Icons.send_rounded,
-                      color: colors.primary, size: 20.sp),
+                  icon: Icon(
+                    Icons.send_rounded,
+                    color: colors.primary,
+                    size: 20.sp,
+                  ),
                   onPressed: () {
                     if (_checklistController.text.isNotEmpty) {
-                      context
-                          .read<TaskDetailCubit>()
-                          .addChecklistItem(_checklistController.text.trim());
+                      context.read<TaskDetailCubit>().addChecklistItem(
+                        _checklistController.text.trim(),
+                      );
                       _checklistController.clear();
                     }
                   },
@@ -408,15 +460,17 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
-                    color:
-                        completed ? colors.textTertiary : colors.textPrimary,
+                    color: completed ? colors.textTertiary : colors.textPrimary,
                     decoration: completed ? TextDecoration.lineThrough : null,
                   ),
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.delete_outline_rounded,
-                    size: 20.sp, color: colors.textTertiary),
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  size: 20.sp,
+                  color: colors.textTertiary,
+                ),
                 onPressed: onDelete,
               ),
             ],

@@ -124,6 +124,7 @@ class WorkspaceCubit extends Cubit<WorkspaceState> {
     required String name,
     String? description,
   }) async {
+    // emit(const WorkspaceState.loading());
     // debugPrint('⏳ WorkspaceCubit: Creating custom workspace: $name');
     final result = await createWorkspaceUseCase.call(
       name: name,

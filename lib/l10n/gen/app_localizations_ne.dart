@@ -9,123 +9,125 @@ class AppLocalizationsNe extends AppLocalizations {
   AppLocalizationsNe([String locale = 'ne']) : super(locale);
 
   @override
-  String get appName => 'Flutter Clean Starter';
+  String get appName => 'CollabTask';
 
   @override
-  String get hello => 'Hello';
+  String get hello => 'नमस्ते';
 
   @override
-  String get welcomeBack => 'Welcome back!';
+  String get welcomeBack => 'स्वागत छ!';
 
   @override
-  String get enterToYourAccount => 'Enter to your account';
+  String get enterToYourAccount => 'आफ्नो खातामा प्रवेश गर्नुहोस्';
 
   @override
-  String get logIn => 'Log in';
+  String get logIn => 'लगइन गर्नुहोस्';
 
   @override
-  String get logOut => 'Log out';
+  String get logOut => 'लगआउट गर्नुहोस्';
 
   @override
-  String get login => 'Login';
+  String get login => 'लगइन';
 
   @override
-  String get loginSuccessful => 'Login successful';
+  String get loginSuccessful => 'लगइन सफल भयो';
 
   @override
-  String get loggedOutSuccessfully => 'Logged out successfully';
+  String get loggedOutSuccessfully => 'सफलतापूर्वक लगआउट गरियो';
 
   @override
-  String get customerId => 'Customer Id';
+  String get customerId => 'ग्राहक आईडी';
 
   @override
   String get customerIdHint => 'customer-1@example';
 
   @override
-  String get phoneNumber => 'Phone Number';
+  String get phoneNumber => 'फोन नम्बर';
 
   @override
-  String get phoneNumberHint => '98XXXXXXXX';
+  String get phoneNumberHint => '९८XXXXXXXX';
 
   @override
-  String get pleaseEnterCustomerId => 'Please enter customer id';
+  String get pleaseEnterCustomerId => 'कृपया ग्राहक आईडी प्रविष्ट गर्नुहोस्';
 
   @override
-  String get pleaseEnterValidCustomerId => 'Please enter valid customer id';
+  String get pleaseEnterValidCustomerId =>
+      'कृपया मान्य ग्राहक आईडी प्रविष्ट गर्नुहोस्';
 
   @override
-  String get pleaseEnterPhoneNumber => 'Please enter phone number';
+  String get pleaseEnterPhoneNumber => 'कृपया फोन नम्बर प्रविष्ट गर्नुहोस्';
 
   @override
-  String get pleaseEnterValidPhoneNumber => 'Please enter valid phone number';
+  String get pleaseEnterValidPhoneNumber =>
+      'कृपया मान्य फोन नम्बर प्रविष्ट गर्नुहोस्';
 
   @override
-  String get networkRestored => 'Network restored. Refreshing data...';
+  String get networkRestored => 'इन्टरनेट पुनः जोडिएको छ। डाटा ताजा गरिँदैछ...';
 
   @override
-  String get somethingWentWrong => 'Something went wrong';
+  String get somethingWentWrong => 'केही गल्ती भयो';
 
   @override
   String get errNoInternet =>
-      'Please check your internet connection and try again.';
+      'कृपया आफ्नो इन्टरनेट जडान जाँच गर्नुहोस् र पुन: प्रयास गर्नुहोस्।';
 
   @override
   String get errTimeout =>
-      'The server is taking longer than usual. Please try again.';
+      'सर्भरले सामान्य भन्दा बढी समय लिइरहेको छ। कृपया पुन: प्रयास गर्नुहोस्।';
 
   @override
   String get errServer =>
-      'Something went wrong on our end. Please try again in a moment.';
+      'हाम्रो तर्फबाट केही गल्ती भयो। कृपया एकछिनपछि पुन: प्रयास गर्नुहोस्।';
 
   @override
   String get errAuth =>
-      'Sign-in failed. Please check your details and try again.';
+      'साइन-इन असफल भयो। कृपया आफ्नो विवरण जाँच गरी पुन: प्रयास गर्नुहोस्।';
 
   @override
   String get errSessionExpired =>
-      'Your session has expired. Please log in again.';
+      'तपाईंको सत्र समाप्त भएको छ। कृपया पुन: लगइन गर्नुहोस्।';
 
   @override
-  String get errCache => 'Couldn\'t load saved data. Try refreshing.';
+  String get errCache =>
+      'सुरक्षित डाटा लोड गर्न सकिएन। रिफ्रेस गर्ने प्रयास गर्नुहोस्।';
 
   @override
   String get errUnexpected =>
-      'Something unexpected happened. Please try again.';
+      'अप्रत्याशित समस्या आयो। कृपया पुन: प्रयास गर्नुहोस्।';
 
   @override
-  String get retry => 'Retry';
+  String get retry => 'पुन: प्रयास गर्नुहोस्';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'रद्द गर्नुहोस्';
 
   @override
-  String get goToHome => 'Go to Home';
+  String get goToHome => 'गृहपृष्ठमा जानुहोस्';
 
   @override
-  String get goToLogin => 'Go to Login';
+  String get goToLogin => 'लगइनमा जानुहोस्';
 
   @override
-  String get errorPageAppBar => 'Error';
+  String get errorPageAppBar => 'त्रुटि';
 
   @override
-  String get pageNotFoundAppBar => 'Page Not Found';
+  String get pageNotFoundAppBar => 'पृष्ठ फेला परेन';
 
   @override
-  String get notFoundDescription =>
-      'The page you are looking for does not exist.';
+  String get notFoundDescription => 'तपाईंले खोज्नुभएको पृष्ठ अवस्थित छैन।';
 
   @override
-  String get unauthorizedAppBar => 'Unauthorized';
+  String get unauthorizedAppBar => 'अनधिकृत';
 
   @override
-  String get accessDenied => 'Access Denied';
+  String get accessDenied => 'पहुँच अस्वीकृत';
 
   @override
   String get unauthorizedMessage =>
-      'You are not authorized to access this page. Please log in again.';
+      'तपाईंलाई यो पृष्ठ पहुँच गर्न अनुमति छैन। कृपया पुन: लगइन गर्नुहोस्।';
 
   @override
-  String get a11yBack => 'Back';
+  String get a11yBack => 'पछाडि';
 
   @override
   String get user => 'प्रयोगकर्ता';
@@ -227,76 +229,79 @@ class AppLocalizationsNe extends AppLocalizations {
   String get memberAdded => 'सदस्य थपियो';
 
   @override
-  String get account => 'Account';
+  String get account => 'खाता';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'प्रोफाइल';
 
   @override
-  String get updatePersonalInfo => 'Update your personal info';
+  String get updatePersonalInfo => 'आफ्नो व्यक्तिगत जानकारी अपडेट गर्नुहोस्';
 
   @override
-  String get security => 'Security';
+  String get security => 'सुरक्षा';
 
   @override
-  String get passwordAndBiometric => 'Password and biometric';
+  String get passwordAndBiometric => 'पासवर्ड र बायोमेट्रिक';
 
   @override
-  String get notificationsPreferencesAndAlerts => 'Preferences and alerts';
+  String get notificationsPreferencesAndAlerts => 'प्राथमिकता र अलर्टहरू';
 
   @override
-  String get preferences => 'Preferences';
+  String get preferences => 'प्राथमिकताहरू';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'थिम';
 
   @override
-  String get lightMode => 'Light Mode';
+  String get lightMode => 'लाइट मोड';
 
   @override
-  String get darkMode => 'Dark Mode';
+  String get darkMode => 'डार्क मोड';
 
   @override
-  String get systemDefault => 'System Default';
+  String get systemDefault => 'प्रणाली पूर्वनिर्धारित';
 
   @override
-  String get language => 'Language';
+  String get language => 'भाषा';
 
   @override
-  String get english => 'English';
+  String get english => 'अंग्रेजी (English)';
 
   @override
-  String get nepali => 'Nepali (नेपाली)';
+  String get nepali => 'नेपाली';
 
   @override
-  String get german => 'German (Deutsch)';
+  String get german => 'जर्मन (Deutsch)';
 
   @override
-  String get french => 'French (Français)';
+  String get french => 'फ्रान्सेली (Français)';
 
   @override
-  String get spanish => 'Spanish (Español)';
+  String get spanish => 'स्पेनिस (Español)';
 
   @override
-  String get appSettings => 'App Settings';
+  String get appSettings => 'एप सेटिङहरू';
 
   @override
-  String get autoSync => 'Auto-sync';
+  String get autoSync => 'स्वत: सिंक';
 
   @override
-  String get keepDataUpdated => 'Keep data updated in real-time';
+  String get keepDataUpdated => 'वास्तविक समयमा डाटा अद्यावधिक राख्नुहोस्';
 
   @override
-  String get hapticFeedback => 'Haptic Feedback';
+  String get hapticFeedback => 'ह्याप्टिक प्रतिक्रिया';
 
   @override
-  String get softVibrations => 'Soft vibrations on interactions';
+  String get softVibrations => 'अन्तरक्रियाहरूमा नरम कम्पन';
 
   @override
-  String get logoutAccount => 'Logout Account';
+  String get logoutAccount => 'खाता लगआउट गर्नुहोस्';
 
   @override
-  String get appearance => 'Appearance';
+  String get areYouSureLogout => 'के तपाईं लगआउट गर्न निश्चित हुनुहुन्छ?';
+
+  @override
+  String get appearance => 'उपस्थिति';
 
   @override
   String get todo => 'गर्नु पर्ने';
@@ -306,4 +311,59 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get done => 'समाप्त';
+
+  @override
+  String get markAllAsRead => 'सबै पढिएको चिन्ह लगाउनुहोस्';
+
+  @override
+  String get noNotifications => 'कुनै सूचना छैन';
+
+  @override
+  String get allCaughtUp => 'तपाईंका सबै सूचनाहरू पढिसकिएका छन्!';
+
+  @override
+  String get activeAccount => 'सक्रिय खाता';
+
+  @override
+  String get personalInformation => 'व्यक्तिगत जानकारी';
+
+  @override
+  String get displayName => 'प्रदर्शन नाम';
+
+  @override
+  String get emailAddress => 'इमेल ठेगाना';
+
+  @override
+  String get notSet => 'सेट गरिएको छैन';
+
+  @override
+  String get accountDetails => 'खाता विवरण';
+
+  @override
+  String get userId => 'प्रयोगकर्ता आईडी';
+
+  @override
+  String get userIdCopied => 'प्रयोगकर्ता आईडी क्लिपबोर्डमा प्रतिलिपि गरियो';
+
+  @override
+  String get memberSince => 'सदस्य भएको मिति';
+
+  @override
+  String get lastUpdated => 'पछिल्लो पटक अद्यावधिक गरिएको';
+
+  @override
+  String get editProfile => 'प्रोफाइल सम्पादन गर्नुहोस्';
+
+  @override
+  String get enterYourName => 'आफ्नो नाम प्रविष्ट गर्नुहोस्';
+
+  @override
+  String get displayNameCannotBeEmpty => 'प्रदर्शन नाम खाली हुन सक्दैन';
+
+  @override
+  String get saveChanges => 'परिवर्तनहरू बचत गर्नुहोस्';
+
+  @override
+  String get profileUpdatedSuccessfully =>
+      'प्रोफाइल सफलतापूर्वक अद्यावधिक गरियो';
 }

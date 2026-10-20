@@ -56,16 +56,22 @@ class TaskListCubit extends Cubit<TaskListState> {
   }
 
   Future<void> createTask(TaskEntity task) async {
+    emit(const TaskListState.loading());
     final result = await createTaskUseCase(task);
-    result.fold((failure) {
-      return false;
-    }, (newTask){
-      _upsertTask(newTask);
-      return true;
-    });
+    result.fold(
+      (failure) {
+        return false;
+      },
+      (newTask) {
+        _upsertTask(newTask);
+        return true;
+      },
+    );
   }
 
   Future<void> updateTask(TaskEntity task) async {
+        emit(const TaskListState.loading());
+
     final result = await updateTaskUseCase(task);
     result.fold((failure) {
       emit(TaskListState.error(failure));
@@ -73,6 +79,8 @@ class TaskListCubit extends Cubit<TaskListState> {
   }
 
   Future<void> deleteTask(String id) async {
+        emit(const TaskListState.loading());
+
     final previousTasks = state.maybeWhen(
       loaded: (tasks) => tasks,
       orElse: () => null,

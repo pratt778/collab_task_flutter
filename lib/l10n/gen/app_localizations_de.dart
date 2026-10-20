@@ -231,77 +231,82 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberAdded => 'Mitglied hinzugefügt';
 
   @override
-  String get account => 'Account';
+  String get account => 'Konto';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'Profil';
 
   @override
-  String get updatePersonalInfo => 'Update your personal info';
+  String get updatePersonalInfo => 'Aktualisieren Sie Ihre persönlichen Daten';
 
   @override
-  String get security => 'Security';
+  String get security => 'Sicherheit';
 
   @override
-  String get passwordAndBiometric => 'Password and biometric';
+  String get passwordAndBiometric => 'Passwort und Biometrie';
 
   @override
   String get notificationsPreferencesAndAlerts =>
       'Einstellungen und Benachrichtigungen';
 
   @override
-  String get preferences => 'Preferences';
+  String get preferences => 'Einstellungen';
 
   @override
-  String get theme => 'Theme';
+  String get theme => 'Design';
 
   @override
-  String get lightMode => 'Light Mode';
+  String get lightMode => 'Heller Modus';
 
   @override
-  String get darkMode => 'Dark Mode';
+  String get darkMode => 'Dunkler Modus';
 
   @override
-  String get systemDefault => 'System Default';
+  String get systemDefault => 'Systemstandard';
 
   @override
-  String get language => 'Language';
+  String get language => 'Sprache';
 
   @override
-  String get english => 'English';
+  String get english => 'Englisch (English)';
 
   @override
-  String get nepali => 'Nepali (नेपाली)';
+  String get nepali => 'Nepalesisch (नेपाली)';
 
   @override
-  String get german => 'German (Deutsch)';
+  String get german => 'Deutsch';
 
   @override
-  String get french => 'French (Français)';
+  String get french => 'Französisch (Français)';
 
   @override
-  String get spanish => 'Spanish (Español)';
+  String get spanish => 'Spanisch (Español)';
 
   @override
-  String get appSettings => 'App Settings';
+  String get appSettings => 'App-Einstellungen';
 
   @override
-  String get autoSync => 'Auto-sync';
+  String get autoSync => 'Automatische Synchronisierung';
 
   @override
-  String get keepDataUpdated => 'Keep data updated in real-time';
+  String get keepDataUpdated =>
+      'Daten in Echtzeit auf dem neuesten Stand halten';
 
   @override
-  String get hapticFeedback => 'Haptic Feedback';
+  String get hapticFeedback => 'Haptisches Feedback';
 
   @override
-  String get softVibrations => 'Soft vibrations on interactions';
+  String get softVibrations => 'Sanfte Vibrationen bei Interaktionen';
 
   @override
-  String get logoutAccount => 'Logout Account';
+  String get logoutAccount => 'Konto abmelden';
 
   @override
-  String get appearance => 'Appearance';
+  String get areYouSureLogout =>
+      'Sind Sie sicher, dass Sie sich abmelden möchten?';
+
+  @override
+  String get appearance => 'Erscheinungsbild';
 
   @override
   String get todo => 'Zu erledigen';
@@ -311,4 +316,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get done => 'Erledigt';
+
+  @override
+  String get markAllAsRead => 'Alle als gelesen markieren';
+
+  @override
+  String get noNotifications => 'Keine Benachrichtigungen';
+
+  @override
+  String get allCaughtUp => 'Sie sind auf dem neuesten Stand!';
+
+  @override
+  String get activeAccount => 'Aktives Konto';
+
+  @override
+  String get personalInformation => 'Persönliche Informationen';
+
+  @override
+  String get displayName => 'Anzeigename';
+
+  @override
+  String get emailAddress => 'E-Mail-Adresse';
+
+  @override
+  String get notSet => 'Nicht festgelegt';
+
+  @override
+  String get accountDetails => 'Kontodetails';
+
+  @override
+  String get userId => 'Benutzer-ID';
+
+  @override
+  String get userIdCopied => 'Benutzer-ID in die Zwischenablage kopiert';
+
+  @override
+  String get memberSince => 'Mitglied seit';
+
+  @override
+  String get lastUpdated => 'Zuletzt aktualisiert';
+
+  @override
+  String get editProfile => 'Profil bearbeiten';
+
+  @override
+  String get enterYourName => 'Geben Sie Ihren Namen ein';
+
+  @override
+  String get displayNameCannotBeEmpty => 'Der Anzeigename darf nicht leer sein';
+
+  @override
+  String get saveChanges => 'Änderungen speichern';
+
+  @override
+  String get profileUpdatedSuccessfully => 'Profil erfolgreich aktualisiert';
 }
