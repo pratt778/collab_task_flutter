@@ -1,3 +1,7 @@
+import 'package:collab_task/core/app/di/injection_container.dart';
+import 'package:collab_task/features/tasks/presentation/cubit/assign_task_cubit.dart';
+import 'package:collab_task/features/tasks/presentation/cubit/get_assigned_members_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:collab_task/core/app/app.dart';
 import 'package:collab_task/core/app/pages/app_error_page.dart';
@@ -167,7 +171,13 @@ class MainRoutes {
       GoRoute(
         pageBuilder: (context, state) => slideTransitionPage<void>(
           state: state,
-          child: TaskDetailScreen(taskId: state.pathParameters['id']!),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => sl<AssignTaskCubit>()),
+              BlocProvider(create: (_) => sl<GetAssignedMembersCubit>()),
+            ],
+            child: TaskDetailScreen(taskId: state.pathParameters['id']!),
+          ),
         ),
         name: taskDetailName,
         path: taskDetailPath,

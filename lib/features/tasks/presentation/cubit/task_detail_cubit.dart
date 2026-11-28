@@ -22,6 +22,7 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
   Future<void> getTaskDetail(String id) async {
     emit(const TaskDetailState.loading());
     final result = await getTaskDetailUseCase(id);
+
     result.fold(
       (failure) => emit(TaskDetailState.error(failure)),
       (task) => emit(TaskDetailState.loaded(task)),

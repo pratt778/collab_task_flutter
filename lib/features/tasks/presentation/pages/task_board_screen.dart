@@ -1,3 +1,4 @@
+import 'package:collab_task/features/workspaces/domain/entities/workspace_member_entitiy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -103,13 +104,12 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                                     children: [
                                       ...currentMembers.take(4).map((member) {
                                         final profile =
-                                            member['profiles']
-                                                as Map<String, dynamic>;
+                                            member.profile;
                                         final name =
-                                            profile['display_name']
-                                                as String? ??
-                                            profile['email'] as String? ??
-                                            'U';
+                                            profile.displayName
+                                                 ??
+                                            profile.email;
+                                            
                                         return Padding(
                                           padding: EdgeInsets.only(right: 4.w),
                                           child: CircleAvatar(
@@ -467,9 +467,9 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
 
                     ...currentMembers.map((member) {
                       final profile =
-                          member['profiles'] as Map<String, dynamic>;
-                      final name = profile['display_name'] as String? ?? 'User';
-                      final role = member['role'] as String? ?? 'member';
+                          member.profile;
+                      final name = profile.displayName ?? 'User';
+                      final role = member.role;
 
                       return ListTile(
                         dense: true,
@@ -682,7 +682,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
             (status) => ListTile(
               leading: Icon(
                 _getStatusIcon(status),
-                color:_getStatusColor(status) ,
+                color: _getStatusColor(status),
               ),
               title: Text(
                 _getStatusName(status),
@@ -792,7 +792,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
 
   void _showMembersSheet(
     BuildContext context,
-    List<Map<String, dynamic>> currentMembers,
+    List<WorkspaceMemberEntity> currentMembers,
   ) {
     final l = AppLocalizations.of(context);
     showModalBottomSheet(
@@ -803,13 +803,12 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
       ),
       builder: (context) {
         final memberTiles = currentMembers.map((member) {
-          final profile = member['profiles'] as Map<String, dynamic>? ?? {};
+          final profile = member.profile;
           final name =
-              profile['display_name'] as String? ??
-              profile['email'] as String? ??
-              l.user;
-          final email = profile['email'] as String? ?? '';
-          final role = member['role'] as String? ?? 'member';
+              profile.displayName??
+              profile.email;
+          final email = profile.email as String? ?? '';
+          final role = member.role;
 
           return ListTile(
             leading: CircleAvatar(
@@ -1005,14 +1004,11 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
     return count == 1 ? '1 ${l.member}' : '$count ${l.members}';
   }
 
-  Set<String> _currentMemberEmails(List<Map<String, dynamic>> members) {
+  Set<String> _currentMemberEmails(List<WorkspaceMemberEntity> members) {
     return members
         .map((member) {
-          final profile = member['profiles'] as Map<String, dynamic>?;
-          return (profile?['email'] as String? ??
-                  member['email'] as String? ??
-                  '')
-              .toLowerCase();
+          final profile = member.profile;
+          return profile.email.toLowerCase();
         })
         .where((email) => email.isNotEmpty)
         .toSet();

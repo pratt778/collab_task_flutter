@@ -8,4 +8,8 @@ abstract class TaskRepository {
   Future<Either<Failure, TaskEntity>> createTask(TaskEntity task);
   Future<Either<Failure, TaskEntity>> updateTask(TaskEntity task);
   Future<Either<Failure, bool>> deleteTask(String id);
+  Future<Either<Failure, dynamic>> assignTask(String userId, String taskId);
+  Future<Either<Failure, List<Map<String, dynamic>>>> getAssignedMembers(
+    String taskId,
+  );
 }

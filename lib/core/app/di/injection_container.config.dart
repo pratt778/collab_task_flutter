@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:collab_task/core/app/di/register_module.dart' as _i759;
 import 'package:collab_task/core/helper/secure_storage_helper.dart' as _i445;
 import 'package:collab_task/core/network/api_helper.dart' as _i29;
@@ -69,16 +70,24 @@ import 'package:collab_task/features/tasks/data/repositories/task_repository_imp
     as _i4;
 import 'package:collab_task/features/tasks/domain/repositories/task_repository.dart'
     as _i123;
+import 'package:collab_task/features/tasks/domain/usecases/assign_task_usecase.dart'
+    as _i781;
 import 'package:collab_task/features/tasks/domain/usecases/create_task_usecase.dart'
     as _i647;
 import 'package:collab_task/features/tasks/domain/usecases/delete_task_usecase.dart'
     as _i532;
+import 'package:collab_task/features/tasks/domain/usecases/get_assigned_member_usecase.dart'
+    as _i301;
 import 'package:collab_task/features/tasks/domain/usecases/get_task_detail_usecase.dart'
     as _i121;
 import 'package:collab_task/features/tasks/domain/usecases/get_tasks_usecase.dart'
     as _i130;
 import 'package:collab_task/features/tasks/domain/usecases/update_task_usecase.dart'
     as _i522;
+import 'package:collab_task/features/tasks/presentation/cubit/assign_task_cubit.dart'
+    as _i417;
+import 'package:collab_task/features/tasks/presentation/cubit/get_assigned_members_cubit.dart'
+    as _i626;
 import 'package:collab_task/features/tasks/presentation/cubit/task_detail_cubit.dart'
     as _i223;
 import 'package:collab_task/features/tasks/presentation/cubit/task_list_cubit.dart'
@@ -137,11 +146,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i867.AuthRemoteDatasource>(
       () => _i867.AuthRemoteDatasourceImpl(),
     );
+    gh.lazySingleton<_i781.AssignTaskUsecase>(
+      () => _i781.AssignTaskUsecase(gh<_i123.TaskRepository>()),
+    );
     gh.lazySingleton<_i647.CreateTaskUseCase>(
       () => _i647.CreateTaskUseCase(gh<_i123.TaskRepository>()),
     );
     gh.lazySingleton<_i532.DeleteTaskUseCase>(
       () => _i532.DeleteTaskUseCase(gh<_i123.TaskRepository>()),
+    );
+    gh.lazySingleton<_i301.GetAssignedMemberUsecase>(
+      () => _i301.GetAssignedMemberUsecase(gh<_i123.TaskRepository>()),
     );
     gh.lazySingleton<_i121.GetTaskDetailUseCase>(
       () => _i121.GetTaskDetailUseCase(gh<_i123.TaskRepository>()),
@@ -189,6 +204,9 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDatasource: gh<_i824.ChatRemoteDatasource>(),
       ),
     );
+    gh.factory<_i417.AssignTaskCubit>(
+      () => _i417.AssignTaskCubit(gh<_i781.AssignTaskUsecase>()),
+    );
     gh.lazySingleton<_i40.GetTaskMessagesUseCase>(
       () => _i40.GetTaskMessagesUseCase(gh<_i7.ChatRepository>()),
     );
@@ -199,6 +217,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i213.ProfileRepositoryImpl(
         remoteDatasource: gh<_i794.ProfileRemoteDatasource>(),
       ),
+    );
+    gh.factory<_i626.GetAssignedMembersCubit>(
+      () => _i626.GetAssignedMembersCubit(gh<_i301.GetAssignedMemberUsecase>()),
     );
     gh.lazySingleton<_i55.LoginUseCase>(
       () => _i55.LoginUseCase(gh<_i835.AuthRepository>()),

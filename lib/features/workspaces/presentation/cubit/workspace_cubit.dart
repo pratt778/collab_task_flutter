@@ -1,6 +1,7 @@
 // import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
+import 'package:collab_task/features/workspaces/domain/entities/workspace_member_entitiy.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -24,7 +25,7 @@ class WorkspaceState with _$WorkspaceState {
     required List<WorkspaceEntity> workspaces,
     WorkspaceEntity? selectedWorkspace,
     @Default([]) List<UserEntity> allUsers,
-    @Default([]) List<Map<String, dynamic>> currentMembers,
+    @Default([]) List<WorkspaceMemberEntity> currentMembers,
   }) = _Loaded;
   const factory WorkspaceState.error(Failure failure) = _Error;
 }
@@ -100,7 +101,7 @@ class WorkspaceCubit extends Cubit<WorkspaceState> {
             workspaceToSelect.id,
           );
           final members = membersResult.fold(
-            (_) => <Map<String, dynamic>>[],
+            (_) => <WorkspaceMemberEntity>[],
             (m) => m,
           );
           log(
@@ -138,7 +139,7 @@ class WorkspaceCubit extends Cubit<WorkspaceState> {
         newWorkspace.id,
       );
       final members = membersResult.fold(
-        (_) => <Map<String, dynamic>>[],
+        (_) => <WorkspaceMemberEntity>[],
         (m) => m,
       );
 
@@ -186,7 +187,7 @@ class WorkspaceCubit extends Cubit<WorkspaceState> {
           newWorkspace.id,
         );
         final members = membersResult.fold(
-          (_) => <Map<String, dynamic>>[],
+          (_) => <WorkspaceMemberEntity>[],
           (m) => m,
         );
 
@@ -268,7 +269,7 @@ class WorkspaceCubit extends Cubit<WorkspaceState> {
       workspace.id,
     );
     final members = membersResult.fold(
-      (_) => <Map<String, dynamic>>[],
+      (_) => <WorkspaceMemberEntity>[],
       (m) => m,
     );
     log(

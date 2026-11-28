@@ -63,4 +63,29 @@ class TaskRepositoryImpl implements TaskRepository {
       return Left(e);
     }
   }
+
+  @override
+  Future<Either<Failure, dynamic>> assignTask(
+    String userId,
+    String taskId,
+  ) async {
+    try {
+      final result = await datasource.assignTask(userId, taskId);
+      return Right(result);
+    } on Failure catch (e) {
+      return Left(e);
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Map<String, dynamic>>>> getAssignedMembers(
+    String taskId,
+  ) async {
+    try {
+      final result = await datasource.getAssignedMembers(taskId);
+      return Right(result);
+    } on Failure catch (e) {
+      return Left(e);
+    }
+  }
 }

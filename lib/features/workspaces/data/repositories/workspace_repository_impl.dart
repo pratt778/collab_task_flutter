@@ -1,3 +1,4 @@
+import 'package:collab_task/features/workspaces/domain/entities/workspace_member_entitiy.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:collab_task/core/error/failures.dart';
@@ -64,12 +65,12 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   }
 
   @override
-  Future<Either<Failure, List<Map<String, dynamic>>>> getWorkspaceMembers(
+  Future<Either<Failure, List<WorkspaceMemberEntity>>> getWorkspaceMembers(
     String workspaceId,
   ) async {
     try {
       final members = await remoteDatasource.getWorkspaceMembers(workspaceId);
-      return Right(members);
+      return Right(members.map((e)=>e.toEntity()).toList());
     } on Failure catch (e) {
       return Left(e);
     }

@@ -1,3 +1,8 @@
+import 'package:collab_task/features/tasks/presentation/cubit/assign_task_cubit.dart';
+import 'package:collab_task/features/tasks/presentation/cubit/get_assigned_member_state.dart';
+import 'package:collab_task/features/tasks/presentation/cubit/get_assigned_members_cubit.dart';
+import 'package:collab_task/features/workspaces/domain/entities/workspace_member_entitiy.dart';
+import 'package:collab_task/features/workspaces/presentation/cubit/workspace_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,11 +26,26 @@ class TaskDetailScreen extends StatefulWidget {
 
 class _TaskDetailScreenState extends State<TaskDetailScreen> {
   final _checklistController = TextEditingController();
-
+  List<WorkspaceMemberEntity> selectedMembers = [];
+  List<WorkspaceMemberEntity> workspaceMembers = [];
+  String? selectedMemberid;
   @override
   void initState() {
     super.initState();
+    fetchDetails();
+  }
+
+  void fetchDetails() async {
     context.read<TaskDetailCubit>().getTaskDetail(widget.taskId);
+    context.read<GetAssignedMembersCubit>().getMembers(widget.taskId);
+
+    // debugPrint('state is: ${context.read<GetAssignedMembersCubit>().state}');
+    // await context.read<GetAssignedMembersCubit>().state.whenOrNull(
+    //   success: (users) {},
+    // );
+    // debugPrint('FETCH DONE: selected=${selectedMembers.length}');
+    // if (!mounted) return;
+    // setState(() {});
   }
 
   @override
@@ -37,43 +57,77 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
-    return BlocConsumer<TaskDetailCubit, TaskDetailState>(
+    debugPrint(
+      'BUILD: selected=${selectedMembers.length} workspace=${workspaceMembers.length}',
+    );
+    return BlocListener<GetAssignedMembersCubit, GetAssignedMembersState>(
       listener: (context, state) {
         state.whenOrNull(
-          deleted: () {
-            context.read<TaskListCubit>().removeTask(widget.taskId);
-            context.pop();
+          success: (users) {
+            workspaceMembers =
+                context.read<WorkspaceCubit>().state.whenOrNull(
+                  loaded: (_, _, _, mem) {
+                    return mem;
+                  },
+                ) ??
+                [];
+            debugPrint('users is $users');
+            final newMembers = users.map((user) {
+              return workspaceMembers.firstWhere((m) {
+                return m.profile.id == user['user_id'];
+              });
+            }).toList();
+            setState(() {
+              selectedMembers = newMembers;
+            });
+            // for (final Map<String, dynamic> user in users) {
+            //   final newMember = workspaceMembers!.firstWhere((m) {
+            //     debugPrint('workspace user id is ${m.profile.id}');
+            //     return m.profile.id == user['user_id'];
+            //   });
+            //   selectedMembers.add(newMember);
+            // }
           },
         );
       },
-      builder: (context, state) {
-        return state.maybeWhen(
-          loading: () => Scaffold(
-            backgroundColor: colors.scaffold,
-            body: Center(
-              child: CircularProgressIndicator(color: colors.primary),
-            ),
-          ),
-          error: (failure) => _buildErrorScaffold(
-            context,
-            colors: colors,
-            message: localizedFailureMessage(context, failure),
-          ),
-          loaded: (task) => _buildScaffold(context, task, colors),
-          success: (task) => _buildScaffold(context, task, colors),
-          submitting: (task) =>
-              _buildScaffold(context, task, colors, isSubmitting: true),
-          orElse: () => Scaffold(
-            backgroundColor: colors.scaffold,
-            body: Center(
-              child: Text(
-                'Initializing...',
-                style: TextStyle(color: colors.textPrimary),
+      child: BlocConsumer<TaskDetailCubit, TaskDetailState>(
+        listener: (context, state) {
+          state.whenOrNull(
+            deleted: () {
+              context.read<TaskListCubit>().removeTask(widget.taskId);
+              context.pop();
+            },
+          );
+        },
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Scaffold(
+              backgroundColor: colors.scaffold,
+              body: Center(
+                child: CircularProgressIndicator(color: colors.primary),
               ),
             ),
-          ),
-        );
-      },
+            error: (failure) => _buildErrorScaffold(
+              context,
+              colors: colors,
+              message: localizedFailureMessage(context, failure),
+            ),
+            loaded: (task) => _buildScaffold(context, task, colors),
+            success: (task) => _buildScaffold(context, task, colors),
+            submitting: (task) =>
+                _buildScaffold(context, task, colors, isSubmitting: true),
+            orElse: () => Scaffold(
+              backgroundColor: colors.scaffold,
+              body: Center(
+                child: Text(
+                  'Initializing...',
+                  style: TextStyle(color: colors.textPrimary),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -286,10 +340,88 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
             ),
           ),
           SizedBox(height: 16.h),
-          Column(children: [
-            Text('Assign to:')
-            
-          ]),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                // height: 200.h,
+                child: DropdownButtonFormField<String>(
+                  // initialValue:selectedMember,
+                  initialValue: selectedMemberid,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Select member',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.person_search),
+                  ),
+                  items: workspaceMembers
+                      .where((wmember) {
+                        debugPrint('');
+                        return !selectedMembers.any((m) {
+                          debugPrint('xxxxxxxxxxxxxxxxxxxxx');
+                          debugPrint(m.profile.id);
+                          debugPrint(wmember.profile.id);
+                          return m.profile.id == wmember.profile.id;
+                        });
+                      })
+                      .map((wmember) {
+                        return DropdownMenuItem<String>(
+                          value: wmember.profile.id,
+                          child: Text(
+                            wmember.profile.email,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        );
+                      })
+                      .toList(),
+                  onChanged: (value) {
+                    setState(() {
+                      selectedMemberid = value;
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  if (selectedMemberid == null) return;
+                  final newMember = workspaceMembers.firstWhere(
+                    (m) => m.profile.id == selectedMemberid,
+                  );
+                  if (selectedMembers.contains(newMember)) return;
+
+                  context.read<AssignTaskCubit>().assignTask(
+                    selectedMemberid!,
+                    task.id,
+                  );
+                  setState(() {
+                    selectedMembers.add(newMember);
+                    selectedMemberid = null;
+                  });
+                },
+                child: const Text('Assign'),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                children: selectedMembers.map((mem) {
+                  return Container(
+                    margin: const EdgeInsets.all(4),
+                    padding: const EdgeInsets.all(4),
+
+                    decoration: const BoxDecoration(
+                      color: Colors.brown,
+                      boxShadow: [BoxShadow()],
+                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                    ),
+                    child: Text(
+                      mem.profile.email,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
           SizedBox(height: 16.h),
 
           Row(

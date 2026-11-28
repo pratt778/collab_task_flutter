@@ -43,7 +43,9 @@ class TaskCard extends StatelessWidget {
               Wrap(
                 spacing: 6.w,
                 runSpacing: 6.h,
-                children: task.labels.map((l) => _buildLabel(l, colors)).toList(),
+                children: task.labels
+                    .map((l) => _buildLabel(l, colors))
+                    .toList(),
               ),
               SizedBox(height: 12.h),
             ],
@@ -87,7 +89,9 @@ class TaskCard extends StatelessWidget {
                         minHeight: 6.h,
                         backgroundColor: colors.surfaceMuted,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          progress == 1.0 ? AppColors.successGreen : colors.primary,
+                          progress == 1.0
+                              ? AppColors.successGreen
+                              : colors.primary,
                         ),
                       ),
                     ),
@@ -131,7 +135,9 @@ class TaskCard extends StatelessWidget {
                       Icon(
                         Icons.access_time_rounded,
                         size: 16.sp,
-                        color: _isOverdue(task.dueDate!) ? AppColors.errorRed : colors.textTertiary,
+                        color: _isOverdue(task.dueDate!)
+                            ? AppColors.errorRed
+                            : colors.textTertiary,
                       ),
                       SizedBox(width: 4.w),
                       Text(
@@ -139,7 +145,9 @@ class TaskCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
-                          color: _isOverdue(task.dueDate!) ? AppColors.errorRed : colors.textSecondary,
+                          color: _isOverdue(task.dueDate!)
+                              ? AppColors.errorRed
+                              : colors.textSecondary,
                         ),
                       ),
                     ],
@@ -149,7 +157,8 @@ class TaskCard extends StatelessWidget {
                 // Assignees & Move Button
                 Row(
                   children: [
-                    if (task.assignees.isNotEmpty) _buildAssignees(task.assignees, colors),
+                    if (task.assignees.isNotEmpty)
+                      _buildAssignees(task.assignees, colors),
                     if (task.assignees.isNotEmpty) SizedBox(width: 8.w),
                     Container(
                       decoration: BoxDecoration(
@@ -157,7 +166,11 @@ class TaskCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: IconButton(
-                        icon: Icon(Icons.drive_file_move_rounded, size: 18.sp, color: colors.textSecondary),
+                        icon: Icon(
+                          Icons.drive_file_move_rounded,
+                          size: 18.sp,
+                          color: colors.textSecondary,
+                        ),
                         onPressed: onMove,
                         padding: EdgeInsets.all(8.r),
                         constraints: const BoxConstraints(),
@@ -177,7 +190,7 @@ class TaskCard extends StatelessWidget {
     // Keep raw brand colors or map to semantic theme tokens
     // ... logic remains ...
     final isDark = colors.scaffold.computeLuminance() < 0.5;
-    
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
@@ -234,7 +247,9 @@ class TaskCard extends StatelessWidget {
 
   String _formatDate(DateTime date) {
     final now = DateTime.now();
-    if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
       return 'Today';
     }
     return '${date.day} ${_getMonth(date.month)}';
@@ -248,7 +263,20 @@ class TaskCard extends StatelessWidget {
   }
 
   String _getMonth(int month) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return months[month - 1];
   }
 }

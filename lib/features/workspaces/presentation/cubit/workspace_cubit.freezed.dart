@@ -128,7 +128,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<Map<String, dynamic>> currentMembers)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<WorkspaceMemberEntity> currentMembers)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -152,7 +152,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<Map<String, dynamic>> currentMembers)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<WorkspaceMemberEntity> currentMembers)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
@@ -175,7 +175,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<Map<String, dynamic>> currentMembers)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<WorkspaceEntity> workspaces,  WorkspaceEntity? selectedWorkspace,  List<UserEntity> allUsers,  List<WorkspaceMemberEntity> currentMembers)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -257,7 +257,7 @@ String toString() {
 
 
 class _Loaded implements WorkspaceState {
-  const _Loaded({required final  List<WorkspaceEntity> workspaces, this.selectedWorkspace, final  List<UserEntity> allUsers = const [], final  List<Map<String, dynamic>> currentMembers = const []}): _workspaces = workspaces,_allUsers = allUsers,_currentMembers = currentMembers;
+  const _Loaded({required final  List<WorkspaceEntity> workspaces, this.selectedWorkspace, final  List<UserEntity> allUsers = const [], final  List<WorkspaceMemberEntity> currentMembers = const []}): _workspaces = workspaces,_allUsers = allUsers,_currentMembers = currentMembers;
   
 
  final  List<WorkspaceEntity> _workspaces;
@@ -275,8 +275,8 @@ class _Loaded implements WorkspaceState {
   return EqualUnmodifiableListView(_allUsers);
 }
 
- final  List<Map<String, dynamic>> _currentMembers;
-@JsonKey() List<Map<String, dynamic>> get currentMembers {
+ final  List<WorkspaceMemberEntity> _currentMembers;
+@JsonKey() List<WorkspaceMemberEntity> get currentMembers {
   if (_currentMembers is EqualUnmodifiableListView) return _currentMembers;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_currentMembers);
@@ -313,7 +313,7 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $WorkspaceStateCopyWith<$
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<WorkspaceEntity> workspaces, WorkspaceEntity? selectedWorkspace, List<UserEntity> allUsers, List<Map<String, dynamic>> currentMembers
+ List<WorkspaceEntity> workspaces, WorkspaceEntity? selectedWorkspace, List<UserEntity> allUsers, List<WorkspaceMemberEntity> currentMembers
 });
 
 
@@ -336,7 +336,7 @@ workspaces: null == workspaces ? _self._workspaces : workspaces // ignore: cast_
 as List<WorkspaceEntity>,selectedWorkspace: freezed == selectedWorkspace ? _self.selectedWorkspace : selectedWorkspace // ignore: cast_nullable_to_non_nullable
 as WorkspaceEntity?,allUsers: null == allUsers ? _self._allUsers : allUsers // ignore: cast_nullable_to_non_nullable
 as List<UserEntity>,currentMembers: null == currentMembers ? _self._currentMembers : currentMembers // ignore: cast_nullable_to_non_nullable
-as List<Map<String, dynamic>>,
+as List<WorkspaceMemberEntity>,
   ));
 }
 
