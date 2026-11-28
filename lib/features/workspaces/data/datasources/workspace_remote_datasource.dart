@@ -1,4 +1,5 @@
 import 'package:collab_task/features/workspaces/data/models/workspace_member_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:collab_task/core/utils/safe_request_mapper.dart';
@@ -71,7 +72,7 @@ class WorkspaceRemoteDatasourceImpl implements WorkspaceRemoteDatasource {
           })
           .select()
           .single();
-
+      debugPrint('response from workspace table is $response');
       // Also add the owner as a member
       await _client.from('workspace_members').insert({
         'workspace_id': response['id'],

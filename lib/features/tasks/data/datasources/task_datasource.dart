@@ -50,6 +50,8 @@ class TaskDatasourceImpl implements TaskDatasource {
         .insert(taskData)
         .select()
         .single();
+    debugPrint('task create $response');
+    await assignTask(_client.auth.currentUser!.id, response['id']);
     return TaskModel.fromJson(response);
   });
 

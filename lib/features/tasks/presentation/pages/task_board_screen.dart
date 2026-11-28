@@ -103,15 +103,13 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       ...currentMembers.take(4).map((member) {
-                                        final profile =
-                                            member.profile;
+                                        final profile = member.profile;
                                         final name =
-                                            profile.displayName
-                                                 ??
+                                            profile.displayName ??
                                             profile.email;
-                                            
+
                                         return Padding(
-                                          padding: EdgeInsets.only(right: 4.w),
+                                          padding: EdgeInsets.only(right: 2.w),
                                           child: CircleAvatar(
                                             radius: 8.r,
                                             backgroundColor: colors.secondary,
@@ -134,19 +132,20 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                                             color: colors.textTertiary,
                                           ),
                                         ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        _memberCountLabel(
-                                          l,
-                                          currentMembers.length,
-                                        ),
-                                        style: TextStyle(
-                                          fontSize: 11.sp,
-                                          color: colors.textTertiary,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                      SizedBox(width: 4.w),
+                                      SizedBox(width: 2.w),
+                                      // if (currentMembers.length < 4)
+                                      //   Text(
+                                      //     _memberCountLabel(
+                                      //       l,
+                                      //       currentMembers.length,
+                                      //     ),
+                                      //     style: TextStyle(
+                                      //       fontSize: 11.sp,
+                                      //       color: colors.textTertiary,
+                                      //       fontWeight: FontWeight.normal,
+                                      //     ),
+                                      //   ),
+                                      SizedBox(width: 2.w),
                                       Icon(
                                         Icons.keyboard_arrow_down_rounded,
                                         size: 16.sp,
@@ -466,8 +465,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
                     ),
 
                     ...currentMembers.map((member) {
-                      final profile =
-                          member.profile;
+                      final profile = member.profile;
                       final name = profile.displayName ?? 'User';
                       final role = member.role;
 
@@ -804,9 +802,7 @@ class _TaskBoardScreenState extends State<TaskBoardScreen> {
       builder: (context) {
         final memberTiles = currentMembers.map((member) {
           final profile = member.profile;
-          final name =
-              profile.displayName??
-              profile.email;
+          final name = profile.displayName ?? profile.email;
           final email = profile.email as String? ?? '';
           final role = member.role;
 
